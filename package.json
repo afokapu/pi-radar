@@ -1,0 +1,10 @@
+{
+  "name": "pi-radar",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Read-only fleet supervision TUI for Rex and Pi",
+  "engines": {"node": ">=22.16.0"},
+  "bin": {"pi-radar": "src/main.ts"},
+  "scripts": {"test": "node --experimental-strip-types --disable-warning=ExperimentalWarning --test test/*.test.ts", "demo": "node --experimental-strip-types --disable-warning=ExperimentalWarning src/main.ts --demo", "start": "node --experimental-strip-types --disable-warning=ExperimentalWarning src/main.ts"}
+}
