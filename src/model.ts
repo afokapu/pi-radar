@@ -2,7 +2,7 @@ export type State = 'working'|'idle'|'done'|'blocked'|'error'|'unknown';
 export type Target = {session:string; block:string};
 export type Attention = {id:string; type:'decision'|'grant'|'review'|'intervention'; recipient:'human'|'coach'|'unknown'; since:number; summary:string};
 export type Phase = 'ready'|'build'|'verify'|'review'|'done';
-export type Track = Target & {label:string; group:string; state:State; observedAt:number; reportedAt?:number; role?:string; task?:string; phase?:Phase; progressAt?:number; attention?:Attention[]; unblocks?:number; fresh:boolean; source:'rex'|'demo'};
+export type Track = Target & {label:string; group:string; state:State; observedAt:number; reportedAt?:number; role?:string; task?:string; phase?:Phase; progressAt?:number; attention?:Attention[]; unblocks?:number; note?:string; fresh:boolean; source:'rex'|'demo'};
 export type Segment = {state:State; from:number; to:number};
 export type Agent = Track & {since:number; history:Segment[]};
 export const id = (a:Target) => `${a.session}\0${a.block}`;
@@ -10,6 +10,10 @@ export const states:State[] = ['working','idle','done','blocked','error','unknow
 export const phases:Phase[] = ['ready','build','verify','review','done'];
 export const safe = (s:unknown, n=160) => typeof s==='string' ? s.replace(/[\p{Cc}\p{Cf}\p{Cs}]/gu,' ').trim().slice(0,n) : '';
 export const time = (v:unknown) => {const t=typeof v==='number'?v:typeof v==='string'?Date.parse(v):NaN; return Number.isFinite(t)&&t>=0?t:undefined;};
+// Issue id and role read from a pane or tab name, e.g. "Worker - ATD-54", "COACH", "Reviewer - ATD-37".
+export const ISSUE=/\b[A-Z][A-Z0-9]{1,9}-\d+\b/;
+export function infer(label:string):{task?:string;role?:string}{const task=ISSUE.exec(label)?.[0];
+  const role=/\b(coach|coordinator)\b/i.test(label)?'coach':/\breviewer\b/i.test(label)?'reviewer':/\b(worker|driver)\b/i.test(label)?'worker':undefined;return {task,role};}
 export const age = (t:number|undefined, now:number) => t===undefined||t>now?'?':Math.floor((now-t)/60000)+'m';
 export function reconcile(prev:Map<string,Agent>, tracks:Track[], now:number):Map<string,Agent> {
   const next=new Map<string,Agent>();
