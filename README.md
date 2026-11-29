@@ -22,14 +22,14 @@ Version 0.1.0 is under development. The initial implementation passes 10 fixture
 
 ## Run
 
-Requires Node.js 22.16 or newer. No runtime dependencies need to be installed. Clone the repository and run the following in its root:
+Requires Bun 1.3 or newer. No runtime dependencies need to be installed. Clone the repository and run the following in its root:
 
 ```sh
-npm test
-npm run demo              # 50 simulated agents
-npm run demo -- --once    # one snapshot
-npm start -- --once       # inspect live Rex visibility
-npm start                # interactive terminal UI
+bun run test
+bun run demo              # 50 simulated agents
+bun run demo --once       # one snapshot
+bun start --once          # inspect live Rex visibility
+bun start                # interactive terminal UI
 ```
 
 | Key | Action |

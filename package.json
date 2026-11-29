@@ -4,7 +4,15 @@
   "private": true,
   "type": "module",
   "description": "Read-only fleet supervision TUI for Rex and Pi",
-  "engines": {"node": ">=22.16.0"},
-  "bin": {"pi-radar": "src/main.ts"},
-  "scripts": {"test": "node --experimental-strip-types --disable-warning=ExperimentalWarning --test test/*.test.ts", "demo": "node --experimental-strip-types --disable-warning=ExperimentalWarning src/main.ts --demo", "start": "node --experimental-strip-types --disable-warning=ExperimentalWarning src/main.ts"}
+  "engines": {
+    "bun": ">=1.3"
+  },
+  "bin": {
+    "pi-radar": "src/main.ts"
+  },
+  "scripts": {
+    "test": "bun test",
+    "demo": "bun src/main.ts --demo",
+    "start": "bun src/main.ts"
+  }
 }
